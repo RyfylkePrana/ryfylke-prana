@@ -22,7 +22,7 @@ const courses = [
     },
     "price": 1850,
     "earlyPrice": 1700,
-    "earlyDeadline": "2026-12-17"
+    "earlyDeadline": "2026-12-24"
   },
   {
     "dates": [
@@ -47,6 +47,6 @@ const courses = [
     },
     "price": 1850,
     "earlyPrice": 1700,
-    "earlyDeadline": "2026-12-17"
+    "earlyDeadline": "2026-12-24"
   }
 ];
