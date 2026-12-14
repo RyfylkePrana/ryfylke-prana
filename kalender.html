@@ -1,0 +1,39 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurskalender | Ryfylke Prana</title><link rel="stylesheet" href="assets/style.css"><style>
+.calendar .day{min-height:104px;padding:7px 5px;overflow-wrap:anywhere}.calendar .event{margin-top:5px;padding:4px 5px;line-height:1.3;font-size:clamp(.72rem,1vw,.9rem);overflow-wrap:anywhere}.calendar .event time{display:block;font-weight:600;font-variant-numeric:tabular-nums}.calendar .holiday{display:block;margin-top:5px;font-size:.8rem;color:var(--ink);line-height:1.3}.calendar .day.is-holiday{background:#efe2d780}#dayinfo:empty{display:none}.calendar .exception{border-left:2px solid var(--clay)}
+@media(max-width:850px){.calendar .day{min-height:90px;padding:4px 2px}.calendar .event{font-size:.7rem;padding:3px 2px}.calendar .holiday{font-size:.7rem}}
+@media(max-width:480px){.calendar .day{min-height:82px}.calendar .event{font-size:.64rem}.calendar .holiday{font-size:.64rem}}
+</style></head><body><aside class="side"><a href="index.html" aria-label="Ryfylke Prana – forside"><img class="brand" src="assets/logo.jpg" alt="Ryfylke Prana"></a><nav aria-label="Yoga"><a href="yoga.html">Yoga</a><a href="kurs.html">Yogakurs</a><a href="kalender.html" aria-current="page">Kurskalender</a><a href="identitet.html">Visjon</a><a href="laerer.html">Om oss</a><a href="praktisk.html">Praktisk informasjon</a></nav><div class="switch"><a href="index.html">Forsiden</a><a href="analyse.html">Analyse</a></div></aside><main class="main"><header class="pagehead"><h1>Kurskalender</h1><p class="small"></p></header><div class="calendarbar"><button id="prev" aria-label="Forrige måned">‹</button><h2 id="month"></h2><button id="next" aria-label="Neste måned">›</button></div><div class="calendar" id="cal"></div><div id="dayinfo" aria-live="polite"></div></main><script src="assets/kurs.js"></script><script>
+let date=new Date(2026,11,1);
+const cal=document.querySelector('#cal'), info=document.querySelector('#dayinfo');
+const holidays={"2027-02-16":"Vinterferie"};
+const promptText='';
+const popups=[{name:'Pop-up: Ro og avspenning',time:'16:00',dates:['2026-12-15']}];
+function render(){
+ cal.replaceChildren();
+ document.querySelector('#month').textContent=date.toLocaleDateString('nb-NO',{month:'long',year:'numeric'});
+ for(const d of ['Man','Tir','Ons','Tor','Fre','Lør','Søn']){const x=document.createElement('div');x.className='weekday';x.textContent=d;cal.append(x)}
+ const offset=(date.getDay()+6)%7,n=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
+ for(let i=0;i<Math.ceil((offset+n)/7)*7;i++){
+  const x=document.createElement('div');x.className='day';let d=i-offset+1;
+  if(d>0&&d<=n){
+   x.textContent=d;
+   const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+   const events=[...courses,...popups].filter(c=>c.dates.includes(key));
+   if(holidays[key]){x.classList.add('is-holiday');const h=document.createElement('span');h.className='holiday';h.textContent=holidays[key];x.append(h)}
+   for(const c of events){
+    const time=c.exceptions?.[key]||c.time;
+    const b=document.createElement('button');b.type='button';b.className='event'+(c.exceptions?.[key]?' exception':'');
+    b.setAttribute('aria-label',`${d}. ${date.toLocaleDateString('nb-NO',{month:'long'})}: ${c.name}, kl. ${time}`);
+    const label=document.createElement('span');label.textContent=c.name;
+    const t=document.createElement('time');t.textContent=time.split('–')[0];
+    b.append(label,t);
+    b.onclick=()=>{cal.querySelectorAll('.selected').forEach(e=>e.classList.remove('selected'));x.classList.add('selected');info.textContent=`${d}. ${date.toLocaleDateString('nb-NO',{month:'long'})}: `+events.map(e=>e.name+' kl. '+(e.exceptions?.[key]||e.time)).join(' · ')+(events.some(e=>e.exceptions?.[key])?' (tidlig oppstart)':'')};
+    x.append(b);
+   }
+  }
+  cal.append(x);
+ }
+}
+function move(n){date.setMonth(date.getMonth()+n);info.textContent=promptText;render()}
+document.querySelector('#prev').onclick=()=>move(-1);document.querySelector('#next').onclick=()=>move(1);info.textContent=promptText;render();
+</script></body></html>

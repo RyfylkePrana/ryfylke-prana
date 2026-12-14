@@ -1,0 +1,24 @@
+/* Kun yogaforsiden. Felles designvariabler ligger i style.css. */
+.yoga-landing{padding-top:clamp(24px,4vh,48px);padding-bottom:24px;container-type:inline-size;}
+.yoga-welcome{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;margin-bottom:34px;}
+.yoga-welcome h1{max-width:100%;font-size:clamp(2.2rem,6.3cqi,4.7rem);font-weight:400;line-height:1.19;letter-spacing:-.025em;color:var(--clay);text-wrap:initial;}
+.welcome-copy{font-size:clamp(1.05rem,1.35vw,1.23rem);max-width:620px;justify-self:end;padding-top:.25rem;line-height:1.55;}
+.welcome-copy p+p{margin-top:.55em;}
+.sauda-panorama img{width:100%;height:auto;aspect-ratio:2030/724;object-fit:contain;}
+.sauda-panorama figcaption{font-size:.75rem;color:#69574d;line-height:1.45;margin-top:7px;text-align:right;}
+.yoga-local{padding-top:20px;font-size:clamp(1.05rem,1.35vw,1.23rem);max-width:900px;line-height:1.55;}
+.sauda-panorama a,.yoga-local a,.yoga-contact a{text-decoration:underline;text-underline-offset:3px;}
+.yoga-contact{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px 22px;flex-wrap:wrap;font-size:1rem;}
+.yoga-contact div{display:flex;flex-wrap:wrap;gap:6px 22px;}
+.yoga-contact a{color:var(--clay);overflow-wrap:anywhere;}
+@media(max-width:850px){.sauda-panorama figcaption{text-align:left;}.yoga-contact{display:block;}.yoga-contact div{margin-top:8px;}}
+
+@container (max-width:650px){.yoga-welcome{gap:18px;}.yoga-welcome h1{font-size:clamp(2rem,7cqi,3.1rem);}.welcome-copy{justify-self:start;}}
+
+/* To fotografier med samme høyde, uten å endre den øvrige siden. */
+.yoga-photos{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,9fr);gap:clamp(8px,1.4vw,20px);align-items:stretch;}
+.yoga-photos figure{min-width:0;}
+.yoga-photos img{width:100%;height:100%;object-fit:cover;}
+.yoga-photos figure:first-child{aspect-ratio:4/3;}
+.yoga-photos figure:last-child{aspect-ratio:3/4;}
+@media(max-width:480px){.yoga-photos{gap:8px;}}

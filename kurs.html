@@ -1,0 +1,13 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yogakurs | Ryfylke Prana</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/kurs.css"></head><body><aside class="side"><a href="index.html" aria-label="Ryfylke Prana – forside"><img class="brand" src="assets/logo.jpg" alt="Ryfylke Prana"></a><nav aria-label="Yoga"><a href="yoga.html">Yoga</a><a href="kurs.html" aria-current="page">Yogakurs</a><a href="kalender.html">Kurskalender</a><a href="identitet.html">Visjon</a><a href="laerer.html">Om oss</a><a href="praktisk.html">Praktisk informasjon</a></nav><div class="switch"><a href="index.html">Forsiden</a><a href="analyse.html">Analyse</a></div></aside><main class="main courses-page">
+<header class="winter-head"><h1>Vinter 2027</h1></header>
+<div class="winter-layout"><div class="winter-list" id="courses"></div><figure class="winter-photo"><img src="assets/studio-matter.webp" alt="Flere yogamatter lagt ut i yogastudioet i Fleskekassen" width="1817" height="2048"></figure></div>
+<dialog id="demo"><p>Påmeldingslenken er ikke klar ennå.</p><form method="dialog"><button>Lukk</button></form></dialog>
+</main><script src="assets/kurs.js"></script><script>
+const host=document.querySelector('#courses');
+const formatDate=d=>new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long'});
+for(const c of courses){
+ const row=document.createElement('article');row.className='winter-course';
+ row.innerHTML=`<h2>${c.name}</h2><p class="course-summary">${c.summary}</p><p class="course-time">Tirsdager · ${c.time}</p><p class="course-dates">${c.dates.length}-ukers kurs · ${formatDate(c.dates[0])} – ${formatDate(c.dates.at(-1))}${c.exceptions['2027-02-09']?` <span class="course-obs">· OBS! 9. februar: tidlig oppstart kl. ${c.exceptions['2027-02-09'].split('–')[0]}.</span>`:''}</p><p class="course-price">Pris: ${c.price.toLocaleString('nb-NO')} kr <span class="course-early">· Early bird t.o.m. ${formatDate(c.earlyDeadline)}: ${c.earlyPrice.toLocaleString('nb-NO')} kr</span></p><div class="course-actions"><a href="kursbeskrivelse.html?kurs=${c.description}">Les om kurset</a></div>`;
+ const action=document.createElement(c.signup?'a':'button');action.className='signup';action.textContent='Påmelding';if(c.signup)action.href=c.signup;else {action.type='button';action.onclick=()=>document.querySelector('#demo').showModal();}const practical=document.createElement('a');practical.href='praktisk.html';practical.textContent='Praktisk informasjon før kursstart';row.querySelector('.course-actions').append(action,practical);host.append(row);
+}
+</script></body></html>

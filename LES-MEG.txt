@@ -1,0 +1,9 @@
+RYFYLKE PRANA – LOKAL PROTOTYPE
+
+Pakk ut ZIP-filen. Åpne index.html i nettleseren. Ingen installasjon, internett eller server nødvendig.
+
+Alternativt: åpne Terminal i mappen og kjør python3 -m http.server 8000, gå til http://localhost:8000.
+
+HTML-filene er separate sider. assets/style.css inneholder farger og typografi. assets/kurs.js inneholder kursdatoer, tider, pris og påmeldingslenke (signup). Tom lenke viser demonstrasjon.
+
+GitHub Pages: legg innholdet i denne mappen i roten av repoet, aktiver Pages fra hovedgrenen. Ingen byggesteg. Analyse er foreløpig en plassholder. Kontaktinformasjon og faktisk påmeldingslenke mangler.

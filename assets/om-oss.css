@@ -1,0 +1,7 @@
+/* Lokalt design for Om oss */
+.about-page .pagehead h1{color:var(--clay)}
+.about-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.about-layout .essay{max-width:none;min-width:0}
+.about-layout h2{margin:0 0 14px;color:var(--ink)}
+.about-portrait img{width:100%;height:auto;display:block}
+@media(max-width:850px){.about-layout{grid-template-columns:1fr}.about-portrait{max-width:440px}.about-portrait img{width:100%}}
